@@ -7,7 +7,7 @@
 **Live app:** <https://meterline-optimizer-one.vercel.app/>
 **Demo video:** 
 
-<Your Product Name> is a free web app that shows engineers and founders what they spend on LLM APIs and how much they could save. You describe your workload in plain English or fill in a form, and it returns a cost breakdown with cheaper model options, caching, batch and routing savings, and a shareable report link. It's built as a lead-generation tool for Meterline, which sells discounted committed-use LLM capacity.
+<meterline-optimizer> is a free web app that shows engineers and founders what they spend on LLM APIs and how much they could save. You describe your workload in plain English or fill in a form, and it returns a cost breakdown with cheaper model options, caching, batch and routing savings, and a shareable report link. It's built as a lead-generation tool for Meterline, which sells discounted committed-use LLM capacity.
 
 ## Screenshots
 
