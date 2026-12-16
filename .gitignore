@@ -36,6 +36,9 @@ yarn-error.log*
 # vercel
 .vercel
 
+#github
+.github/modernize/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
