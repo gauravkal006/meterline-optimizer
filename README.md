@@ -3,7 +3,7 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 ## Demo: https://meterline-optimizer-one.vercel.app/
 
 
-# <meterline-optimizer>: LLM Cost Optimizer
+# meterline-optimizer <meterline-optimizer>: LLM Cost Optimizer
 
 **Live app:** <https://meterline-optimizer-one.vercel.app/>
 **Demo video:** 
