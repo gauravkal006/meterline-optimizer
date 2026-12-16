@@ -3,37 +3,83 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 ## Demo: https://meterline-optimizer-one.vercel.app/
 
 
-## Getting Started
+# <meterline-optimizer>: LLM Cost Optimizer
 
-First, run the development server:
+**Live app:** <https://meterline-optimizer-one.vercel.app/>
+**Demo video:** 
+
+<Your Product Name> is a free web app that shows engineers and founders what they spend on LLM APIs and how much they could save. You describe your workload in plain English or fill in a form, and it returns a cost breakdown with cheaper model options, caching, batch and routing savings, and a shareable report link. It's built as a lead-generation tool for Meterline, which sells discounted committed-use LLM capacity.
+
+## Screenshots
+
+| Workload input | Results page | Shared report |
+|---|---|---|
+| ![Input](docs/screenshots/input.png) | ![Results](docs/screenshots/results.png) | ![Share](docs/screenshots/share.png) |
+
+*(Add 3+ screenshots to `docs/screenshots/` once the pages exist.)*
+
+## Features
+
+- Multi-line workload form that persists across reloads
+- Plain-English intake: an LLM turns a description into structured workload lines, validated with Zod, with a manual-form fallback
+- Deterministic cost engine: model downgrade, routing, prompt caching, batch pricing, and a 20% committed-capacity discount, applied in a fixed order so savings are never double-counted
+- Results page with headline numbers, per-line breakdown, and a lever chart
+- Email lead capture and a public share URL with a generated Open Graph image
+
+> Status: <e.g. "cost engine complete with tests; UI in progress">. Update this as you ship.
+
+## Tech stack
+
+Next.js (App Router) · TypeScript · Tailwind CSS · Zod · Supabase (Postgres) · Resend · Upstash Redis (rate limiting) · Vitest · GitHub Actions · Vercel
+
+## Quick start
+
+**Requirements:** Node 22 and npm.
 
 ```bash
+git clone https://github.com/gauravkal006/meterline-optimizer.git
+cd meterline-optimizer
+npm install
+cp .env.example .env.local   # then fill in the values below
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+**Checks (same as CI):**
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+npm run typecheck
+npm test
+```
 
-## Learn More
+**Deploy:** push to `main` on GitHub, import the repo in Vercel, add the environment variables under *Settings → Environment Variables*, and deploy.
 
-To learn more about Next.js, take a look at the following resources:
+### Environment variables
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Variable | Purpose |
+|---|---|
+| `OPENAI_API_KEY` | LLM key for plain-English intake (server only) |
+| `SUPABASE_URL` | Supabase project URL |
+| `SUPABASE_SERVICE_ROLE_KEY` | Server-side database access (never exposed to the client) |
+| `RESEND_API_KEY` | Transactional email |
+| `UPSTASH_REDIS_REST_URL` | Rate limiting and daily spend counter |
+| `UPSTASH_REDIS_REST_TOKEN` | Rate limiting and daily spend counter |
+| `NEXT_PUBLIC_SITE_URL` | Public base URL for share links |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+No secrets are stored in the repo or the client bundle.
 
-## Deploy on Vercel
+## Decisions
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. **Deterministic engine, LLM only for intake.** Cost math and recommendations are plain code, so results are reproducible and testable. The LLM only turns free text into fields the user then reviews.
+2. **Fixed lever order: downgrade → routing → caching → batch → committed.** Each lever's savings is the cost before it minus the cost after it, so the numbers always sum to the total and a replaced model never gets caching credit.
+3. **Next.js route handlers instead of a separate backend.** One deployable project keeps API keys on the server and supports dynamic Open Graph images, at the cost of tying the app to serverless limits.
+4. **Rate limiting plus a daily spend counter.** Per-IP limits, a maximum input length, and a hard daily cap on the LLM key keep abuse under $5/day. When the cap is hit, the app falls back to the manual form.
+5. **Stated assumptions over false precision.** Routing split percentages, ignoring cache-write cost, and stacking batch on cached pricing are judgment calls, written down in `ARCHITECTURE.md` and `MODEL_TIERS.md`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+*(Edit these to match what you actually decided and built.)*
+
+## Documentation
+
+`ARCHITECTURE.md` · `BUILD_LOG.md` · `RETRO.md` · `TESTS.md` · `PRICING_SOURCES.md` · `MODEL_TIERS.md` · `PROMPTS.md` · `GTM.md` · `UNIT_ECONOMICS.md` · `CUSTOMER_CONVERSATIONS.md` · `LANDING_COPY.md` · `METRICS.md`
