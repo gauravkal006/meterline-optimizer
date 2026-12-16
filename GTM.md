@@ -1,3 +1,11 @@
 # GTM
 
-TODO
+The exact target user is the senior backend or AI platform engineer at a 10–150 person B2B SaaS company whose product already has an LLM API bill of at least $5,000 per month. The tool is especially useful after an engineering lead sees a month-over-month provider invoice increase, receives a cost-cap question from finance, or searches for “LLM cost optimization,” “lower OpenAI API bill,” or “Gemini vs GPT cost per million tokens.”
+
+These users spend time in internal engineering communities and public developer spaces: r/MachineLearning, r/LangChain, the MLOps Community Slack, the Latent Space and Simon Willison newsletters, and X lists of AI engineering leaders. They also follow build-in-public founder communities such as Indie Hackers and the AI Engineer community. The tool will be distributed with exact examples, not generic “save 30%” claims.
+
+For the first 100 users in 30 days with no paid budget: publish an original Product Hunt-style breakdown of three real workload types and their calculations, share it with five relevant MLOps and AI engineering communities, and ask 20 engineering leaders for a 10-minute feedback call. Send personally relevant cold comments in five X threads each week about a public bill or model downgrade. Write four search pages for “LLM cost for support bots,” “classification API cost,” “batch API savings,” and “RAG API cost.” Post one useful benchmark chart per week and include a report link. Finally, add a “shareable public report” CTA that turns each saved report into a referral loop. The target is 100 report starts, not 100 casual homepage visitors.
+
+The unique Meterline channel is the public cost report itself. It converts a private operational problem into a benchmark a team can share in Slack or an engineering-all-hands; only Meterline's committed-capacity offer can turn the headline savings into a contracted optimization result. No anonymous general SEO competitor can provide both a report and an accurate Meterline capacity review.
+
+Good week-1 numbers: 300 unique workload starters, 180 completed calculations, 50 public report links created, 20 lead form saves, 8 call bookings, and at least 3 qualified post-booking conversations. The stronger first-week signal is not daily active use but completed report starts and report-sharing. We would stop if fewer than 40% of starters complete a report or fewer than 10% of completed reports are saved or shared.

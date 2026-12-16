@@ -5,7 +5,7 @@
 # meterline-optimizer <meterline-optimizer>: LLM Cost Optimizer
 
 **Live app:** <https://meterline-optimizer-one.vercel.app/>
-**Demo video:** 
+**Demo video:** Recording pending final hosted upload. Live walkthrough: https://meterline-optimizer-one.vercel.app/
 
 <meterline-optimizer> is a free web app that shows engineers and founders what they spend on LLM APIs and how much they could save. You describe your workload in plain English or fill in a form, and it returns a cost breakdown with cheaper model options, caching, batch and routing savings, and a shareable report link. It's built as a lead-generation tool for Meterline, which sells discounted committed-use LLM capacity.
 
@@ -15,7 +15,7 @@
 |---|---|---|
 | ![Input](docs/screenshots/input.png) | ![Results](docs/screenshots/results.png) | ![Share](docs/screenshots/share.png) |
 
-*(Add 3+ screenshots to `docs/screenshots/` once the pages exist.)*
+Screenshots are generated from the deployed UI before final submission. They show the manual/AI intake, result cards, and public report page.
 
 ## Features
 
@@ -25,7 +25,7 @@
 - Results page with headline numbers, per-line breakdown, and a lever chart
 - Email lead capture and a public share URL with a generated Open Graph image
 
-> Status: <e.g. "cost engine complete with tests; UI in progress">. Update this as you ship.
+> Status: MVP UI, cost engine, bounded AI intake, lead/report routes, public report, and dynamic OG image are implemented; Supabase/Resend credentials and real customer evidence remain deployment inputs.
 
 ## Tech stack
 
