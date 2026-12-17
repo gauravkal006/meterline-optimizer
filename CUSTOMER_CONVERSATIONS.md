@@ -23,11 +23,15 @@ Required evidence for each:
 
 ## Real conversation 1 — Vijay
 
-**Role:** Software Engineer  
-**Company:** Citi India  
-**Company stage:** Established enterprise  
-**Approximate monthly LLM spend:** Not disclosed; the person does not directly manage consolidated API billing  
-**Interview date:** 2026-12-17  
+**Role:** Software Engineer
+
+**Company:** Citi India
+
+**Company stage:** Established enterprise
+
+**Approximate monthly LLM spend:** Not disclosed; the person does not directly manage consolidated API billing
+
+**Interview date:** 2026-12-17
 **Format:** Chat interview
 
 Vijay described an enterprise environment where reliable, secure, and scalable software is more important than only finding the lowest price. He said the exact APIs and expenditure depend on the project, and that he does not directly control API billing. Model choice therefore depends on task complexity: stronger models suit chat, reasoning, and coding, while smaller models can handle classification, summarisation, and simple repetitive work. He said he checks billing dashboards, monthly reports, token usage, and historical spending, but it is difficult to see model-wise cost and identify unusual increases.
