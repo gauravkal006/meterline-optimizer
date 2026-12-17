@@ -8,11 +8,11 @@
 **Tomorrow:** Complete real model catalog research, finish the intake and public-report routes, add end-to-end browser validation, and begin screenshots plus remaining documentation.
 
 ## Day 2 — 2026-12-17
-**Hours worked:** 2
-**Shipped today:** Added an explicit sample-workload control with a two-line support-chat and nightly-classification example. Added typed sample fixtures and tests, and clearly separated invented product-validation scenarios from real customer evidence.
-**Learned:** Sample data is useful for repeatable demos only when the UI labels it as illustrative and the documentation explicitly says it is not customer evidence.
-**Stuck on:** Real customer conversations still require independent outreach; no interview data was available, so it was not invented or substituted with sample personas.
-**Tomorrow:** If this is the Day 3 work session, validate the sample flow in the browser, run all checks, commit meaningful changes, and continue real customer outreach.
+**Hours worked:** 3
+**Shipped today:** Added a sample-workload control with a two-line support-chat and nightly-classification example. Added typed sample fixtures and tests. Recorded the first real chat interview from Vijay, a Software Engineer at Citi India, and clearly separated it from invented validation scenarios.
+**Learned:** The most important user need is not only a predicted saving; the report must show transparent calculations, model-wise costs, and the likely impact on performance and quality.
+**Stuck on:** Two of the three required real customer conversations are still missing. Vijay's monthly spend and request volume remain undisclosed rather than estimated.
+**Tomorrow:** Conduct two more interviews with people who directly manage LLM usage or billing, add their verified notes, and remove all remaining invented sample conversation entries from the final evidence section.
 
 ## Day 3 — 2026-12-18
 **Hours worked:** 0
