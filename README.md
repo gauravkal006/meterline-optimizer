@@ -21,6 +21,7 @@ Screenshots are generated from the deployed UI before final submission. They sho
 
 - Multi-line workload form that persists across reloads
 - Plain-English intake: an LLM turns a description into structured workload lines, validated with Zod, with a manual-form fallback
+- Repeatable sample workload: load a two-line support-chat and nightly-classification example for demos
 - Deterministic cost engine: model downgrade, routing, prompt caching, batch pricing, and a 20% committed-capacity discount, applied in a fixed order so savings are never double-counted
 - Results page with headline numbers, per-line breakdown, and a lever chart
 - Email lead capture and a public share URL with a generated Open Graph image

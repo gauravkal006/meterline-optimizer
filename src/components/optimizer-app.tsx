@@ -9,6 +9,10 @@ import type {
   WorkloadLine,
   WorkloadResult,
 } from "@/lib/engine/types";
+import {
+  SAMPLE_DESCRIPTION,
+  SAMPLE_WORKLOAD_LINES,
+} from "@/lib/workload/sample";
 
 type UiLine = WorkloadLine & {
   provider: string;
@@ -58,8 +62,10 @@ function currentModel(modelId: string) {
 }
 
 export function OptimizerApp() {
-  const [lines, setLines] = useState<UiLine[]>([emptyLine("line-1")]);
-  const [description, setDescription] = useState("");
+  const [lines, setLines] = useState<UiLine[]>([
+    { ...SAMPLE_WORKLOAD_LINES[0], provider: "OpenAI" },
+  ]);
+  const [description, setDescription] = useState(SAMPLE_DESCRIPTION);
   const [intakeMode, setIntakeMode] = useState<"plain" | "manual">("plain");
   const [result, setResult] = useState<WorkloadResult | null>(null);
   const [intakeMessage, setIntakeMessage] = useState("");
@@ -109,6 +115,22 @@ export function OptimizerApp() {
 
   function removeLine(id: string) {
     setLines((current) => current.filter((line) => line.id !== id));
+  }
+
+  function loadSampleWorkload() {
+    setDescription(SAMPLE_DESCRIPTION);
+    setLines(
+      SAMPLE_WORKLOAD_LINES.map((line) => {
+        const model = CATALOG.find((item) => item.id === line.modelId);
+        return {
+          ...line,
+          provider: model?.provider ?? "OpenAI",
+        };
+      }),
+    );
+    setIntakeMessage(
+      "Sample workload loaded. These values are illustrative and should be replaced with your own usage data.",
+    );
   }
 
   async function parsePlainEnglish() {
@@ -309,6 +331,13 @@ export function OptimizerApp() {
                 >
                   {intakeLoading ? "Reading workload..." : "Extract workload"}
                 </button>
+                <button
+                  type="button"
+                  onClick={loadSampleWorkload}
+                  className="mt-2 w-full rounded-xl border border-[#ccd7d0] bg-white px-4 py-3 font-semibold text-[#46564e]"
+                >
+                  Load sample workload
+                </button>
                 <p className="mt-3 text-xs leading-5 text-[#748178]">
                   AI is used only to fill in this form. It is never used to calculate savings.
                 </p>
@@ -321,6 +350,13 @@ export function OptimizerApp() {
                   </div>
                 )}
                 <p className="text-sm text-[#66756d]">Add one line per workload. You can edit every extracted value.</p>
+                <button
+                  type="button"
+                  onClick={loadSampleWorkload}
+                  className="mt-3 rounded-xl border border-[#ccd7d0] bg-white px-4 py-2 text-sm font-semibold"
+                >
+                  Load sample workload
+                </button>
               </div>
             )}
           </div>

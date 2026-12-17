@@ -8,11 +8,11 @@
 **Tomorrow:** Complete real model catalog research, finish the intake and public-report routes, add end-to-end browser validation, and begin screenshots plus remaining documentation.
 
 ## Day 2 — 2026-12-17
-**Hours worked:** 0
-**Shipped today:** Not started yet; this is an honest future-day placeholder.
-**Learned:** No work recorded.
-**Stuck on:** Nothing yet.
-**Tomorrow:** Replace the remaining starter surfaces, complete AI fallback validation, and run customer interviews.
+**Hours worked:** 2
+**Shipped today:** Added an explicit sample-workload control with a two-line support-chat and nightly-classification example. Added typed sample fixtures and tests, and clearly separated invented product-validation scenarios from real customer evidence.
+**Learned:** Sample data is useful for repeatable demos only when the UI labels it as illustrative and the documentation explicitly says it is not customer evidence.
+**Stuck on:** Real customer conversations still require independent outreach; no interview data was available, so it was not invented or substituted with sample personas.
+**Tomorrow:** If this is the Day 3 work session, validate the sample flow in the browser, run all checks, commit meaningful changes, and continue real customer outreach.
 
 ## Day 3 — 2026-12-18
 **Hours worked:** 0

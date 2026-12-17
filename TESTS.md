@@ -18,3 +18,5 @@ Run all tests with `npm test`. Run the same lint, typecheck, test chain as CI wi
 | src/lib/pricing/catalog.test.ts | contains all six required providers | Provider coverage | npm test |
 | src/lib/pricing/catalog.test.ts | includes tier coverage for each provider | Flagship/mid/small coverage | npm test |
 | src/lib/pricing/catalog.test.ts | includes source and check date | Price traceability | npm test |
+| src/lib/workload/sample.test.ts | produces a complete two-line report | Day 3 sample-data flow | npm test |
+| src/lib/workload/sample.test.ts | separates chat and batchable classification | Sample workload edge coverage | npm test |
