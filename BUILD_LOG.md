@@ -15,11 +15,11 @@
 **Tomorrow:** Conduct two more interviews with people who directly manage LLM usage or billing, add their verified notes, and remove all remaining invented sample conversation entries from the final evidence section.
 
 ## Day 3 — 2026-12-18
-**Hours worked:** 0
-**Shipped today:** Not started yet; this is an honest future-day placeholder.
-**Learned:** No work recorded.
-**Stuck on:** Nothing yet.
-**Tomorrow:** Continue browser and storage validation and finish the entrepreneur documents.
+**Hours worked:** 2
+**Shipped today:** Added a visible official-pricing link to every model comparison card, based on the first real interview feedback that recommendations need transparent evidence. Recorded the first real interview in the required customer-conversation document.
+**Learned:** Enterprise users are often not the direct owners of API billing, so a report must be shareable upstream and make pricing sources, assumptions, and quality trade-offs easy to verify.
+**Stuck on:** Two of the three required real interviews are still missing. Supabase, OpenAI, and Resend credentials should only be configured after the real usage interview flow is complete.
+**Tomorrow:** Conduct two more real interviews, add them to the conversation document, remove invented quotations from the final evidence section, and re-run all checks.
 
 ## Day 4 — 2026-12-19
 **Hours worked:** 0

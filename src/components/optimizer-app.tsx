@@ -560,6 +560,14 @@ function ResultsSection({
                         <p className="mt-2 text-xs leading-5 text-[#66756d]">
                           {model.tiers[line.task] === 1 ? "Strongest fit; higher price." : model.tiers[line.task] === 2 ? "Good quality/cost balance." : "Lowest cost; best for routine work."}
                         </p>
+                        <a
+                          href={model.sourceUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="mt-2 inline-block text-xs font-semibold text-[#176b4b] underline decoration-[#9dbcae] underline-offset-2"
+                        >
+                          Official pricing source
+                        </a>
                       </div>
                     ))}
                   </div>
