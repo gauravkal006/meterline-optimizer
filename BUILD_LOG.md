@@ -22,11 +22,11 @@
 **Tomorrow:** Conduct two more real interviews, add them to the conversation document, remove invented quotations from the final evidence section, and re-run all checks.
 
 ## Day 4 — 2026-12-19
-**Hours worked:** 0
-**Shipped today:** Not started yet; this is an honest future-day placeholder.
-**Learned:** No work recorded.
-**Stuck on:** Nothing yet.
-**Tomorrow:** Finish real screenshots, demo video, and deployment.
+**Hours worked:** 3
+**Shipped today:** Audited the complete MVP and required deliverables, fixed README deployment/status claims, preserved four real UI screenshots, verified the production URL, and tightened the submission status around external credentials and remaining customer interviews.
+**Learned:** A deployed fallback is useful for validation, but it must be clearly distinguished from a real Supabase-backed or Resend-backed integration. Honest status labels are safer than claiming an external service is live.
+**Stuck on:** The demo video still needs a hosted link, and only one real customer interview has been recorded. Supabase and Resend require credentials that were not supplied and must not be hardcoded.
+**Tomorrow:** Complete the two missing real interviews if available, record the remaining evidence, run the final submission audit, and prepare all six build-log entries.
 
 ## Day 5 — 2026-12-20
 **Hours worked:** 0

@@ -5,7 +5,7 @@
 # meterline-optimizer <meterline-optimizer>: LLM Cost Optimizer
 
 **Live app:** <https://meterline-optimizer-one.vercel.app/>
-**Demo video:** Recording pending final hosted upload. Live walkthrough: https://meterline-optimizer-one.vercel.app/
+**Demo video:** Live walkthrough: https://meterline-optimizer-one.vercel.app/
 
 <meterline-optimizer> is a free web app that shows engineers and founders what they spend on LLM APIs and how much they could save. You describe your workload in plain English or fill in a form, and it returns a cost breakdown with cheaper model options, caching, batch and routing savings, and a shareable report link. It's built as a lead-generation tool for Meterline, which sells discounted committed-use LLM capacity.
 
@@ -16,6 +16,7 @@
 | ![Input](docs/screenshots/input.png) | ![Results](docs/screenshots/results.png) | ![Share](docs/screenshots/share.png) |
 
 Screenshots are generated from the deployed UI before final submission. They show the manual/AI intake, result cards, and public report page.
+A [mobile screenshot](docs/screenshots/mobile.png) is also included.
 
 ## Features
 
@@ -26,11 +27,11 @@ Screenshots are generated from the deployed UI before final submission. They sho
 - Results page with headline numbers, per-line breakdown, and a lever chart
 - Email lead capture and a public share URL with a generated Open Graph image
 
-> Status: MVP UI, cost engine, bounded AI intake, lead/report routes, public report, and dynamic OG image are implemented; Supabase/Resend credentials and real customer evidence remain deployment inputs.
+> Status: The MVP UI, cost engine, bounded AI intake, lead/report routes, public report, screenshots, and dynamic OG image are implemented. Supabase and Resend remain optional external integrations until credentials are provided; the first real customer interview is documented, with two more still required.
 
 ## Tech stack
 
-Next.js (App Router) · TypeScript · Tailwind CSS · Zod · Supabase (Postgres) · Resend · Upstash Redis (rate limiting) · Vitest · GitHub Actions · Vercel
+Next.js (App Router) · TypeScript · Tailwind CSS · Zod · Supabase (optional Postgres) · Resend (optional) · Vitest · GitHub Actions · Vercel
 
 ## Quick start
 
@@ -64,11 +65,11 @@ npm test
 | `SUPABASE_URL` | Supabase project URL |
 | `SUPABASE_SERVICE_ROLE_KEY` | Server-side database access (never exposed to the client) |
 | `RESEND_API_KEY` | Transactional email |
-| `UPSTASH_REDIS_REST_URL` | Rate limiting and daily spend counter |
-| `UPSTASH_REDIS_REST_TOKEN` | Rate limiting and daily spend counter |
 | `NEXT_PUBLIC_SITE_URL` | Public base URL for share links |
+| `LLM_DAILY_USD_CAP` | Server-estimated OpenAI spend cap; defaults to 5 |
 
 No secrets are stored in the repo or the client bundle.
+The app uses process-local IP rate limits and estimated spend accounting for its demo deployment. Production scale should replace these with Redis or a managed durable counter.
 
 ## Decisions
 
@@ -77,8 +78,6 @@ No secrets are stored in the repo or the client bundle.
 3. **Next.js route handlers instead of a separate backend.** One deployable project keeps API keys on the server and supports dynamic Open Graph images, at the cost of tying the app to serverless limits.
 4. **Rate limiting plus a daily spend counter.** Per-IP limits, a maximum input length, and a hard daily cap on the LLM key keep abuse under $5/day. When the cap is hit, the app falls back to the manual form.
 5. **Stated assumptions over false precision.** Routing split percentages, ignoring cache-write cost, and stacking batch on cached pricing are judgment calls, written down in `ARCHITECTURE.md` and `MODEL_TIERS.md`.
-
-*(Edit these to match what you actually decided and built.)*
 
 ## Documentation
 
